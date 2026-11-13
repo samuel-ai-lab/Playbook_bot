@@ -34,8 +34,11 @@ jobs:
           sudo apt-get install -y ffmpeg
 
       - name: Write .env file
+        env:
+          G_SHEETS_JSON: ${{ secrets.G_SHEETS_JSON }}
         run: |
           printf "%s" "${{ secrets.PLAYBOOK_FACTORY_ENV }}" > .env
+          printf "\nG_SHEETS_JSON_B64=%s\n" "$(printf "%s" "$G_SHEETS_JSON" | base64 -w 0)" >> .env
 
       - name: Write yt-dlp cookies file (optional)
         env:
