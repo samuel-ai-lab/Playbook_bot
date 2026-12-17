@@ -41,6 +41,7 @@ jobs:
           printf "%s" "${{ secrets.PLAYBOOK_FACTORY_ENV }}" > .env
           printf "\nG_SHEETS_JSON_B64=%s\n" "$(printf "%s" "$G_SHEETS_JSON" | base64 -w 0)" >> .env
           printf "NOTION_TOKEN=%s\n" "$NOTION_TOKEN" >> .env
+          printf "OPENAI_MODEL=gpt-5.5\n" >> .env
 
       - name: Write yt-dlp cookies file (optional)
         env:
